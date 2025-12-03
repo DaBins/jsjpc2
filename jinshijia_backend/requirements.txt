@@ -1,0 +1,12 @@
+asgiref==3.4.1
+Django==3.2.25
+django-cors-headers==3.10.1
+django-filter==21.1
+djangorestframework==3.14.0
+djangorestframework_simplejwt==4.4.0
+pillow==8.4.0
+PyJWT==2.4.0
+PyMySQL==1.0.2
+sqlparse==0.4.4
+typing_extensions==4.1.1
+gunicorn==21.2.0

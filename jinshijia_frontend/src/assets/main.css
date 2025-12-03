@@ -1,0 +1,26 @@
+/* Global styles */
+:root {
+  --el-color-primary: #2c3e50;
+  --el-color-primary-light-3: #5c6b7f;
+  --el-color-primary-light-5: #8c98a9;
+  --el-color-primary-light-7: #bcc4cf;
+  --el-color-primary-light-9: #eef1f5;
+  --el-color-primary-dark-2: #1a252f;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}

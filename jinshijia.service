@@ -1,0 +1,35 @@
+[Unit]
+Description=Jinshijia Django Application
+After=network.target mysql.service
+
+[Service]
+Type=notify
+User=root
+Group=root
+WorkingDirectory=/www/wwwroot/jsjpc2/jinshijia_backend
+Environment="PATH=/www/wwwroot/jsjpc2/jinshijia_backend/venv/bin"
+Environment="USE_MYSQL=True"
+Environment="DEBUG=False"
+Environment="ALLOWED_HOSTS=117.72.53.11,localhost,127.0.0.1,www.0577jz.com"
+Environment="DB_NAME=jsjpc2"
+Environment="DB_USER=jsjpc2"
+Environment="DB_PASSWORD=sTDdMy6aaE478Gez"
+Environment="DB_HOST=localhost"
+Environment="DB_PORT=3306"
+Environment="CORS_ALLOWED_ORIGINS=http://117.72.53.11,http://www.0577jz.com"
+Environment="CSRF_TRUSTED_ORIGINS=http://117.72.53.11,http://www.0577jz.com"
+
+ExecStart=/www/wwwroot/jsjpc2/jinshijia_backend/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:8000 \
+    --timeout 60 \
+    --access-logfile /var/log/jinshijia/access.log \
+    --error-logfile /var/log/jinshijia/error.log \
+    --log-level info \
+    config.wsgi:application
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
